@@ -12,5 +12,10 @@ FetchContent_Declare(raylib
     GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(raylib)
 
-add_executable(infiltrator main.cpp)
+add_executable(infiltrator
+    src/main.cpp
+    src/world/grid.cpp
+    src/ai/guard.cpp
+    src/core/game.cpp)
+target_include_directories(infiltrator PRIVATE src)
 target_link_libraries(infiltrator PRIVATE raylib)
